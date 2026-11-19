@@ -11,9 +11,11 @@ import 'package:sanovault/app.dart';
 import 'package:sanovault/session/session_controller.dart';
 import 'package:sanovault/session/session_store.dart';
 import 'package:sanovault/session/offline_store.dart';
+import 'package:sanovault/notifications/foreground_notifications.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ForegroundNotifications.initialize();
   if (!kIsWeb && (Platform.isIOS || Platform.isMacOS)) {
     // Use Apple PDFKit instead of PDFium on Darwin so App Store archives
     // do not ship PDFium.framework without a matching dSYM.

@@ -130,3 +130,5 @@ grok-image-*.jpg
 
 # Locally prepared store archives and installers
 /release-artifacts/
+
+sanovault-mobile/*.jks

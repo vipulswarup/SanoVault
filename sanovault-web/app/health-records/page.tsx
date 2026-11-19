@@ -62,6 +62,8 @@ function HealthRecordsContent() {
   const [recordPendingDelete, setRecordPendingDelete] = useState<string | null>(null);
   const [approvingRecordId, setApprovingRecordId] = useState<string | null>(null);
   const [needsReviewCount, setNeedsReviewCount] = useState(0);
+  const [selectedRecordIds, setSelectedRecordIds] = useState<string[]>([]);
+  const [creatingShareLinks, setCreatingShareLinks] = useState(false);
 
   // Keep filter state aligned with URL (Needs review / deep links update searchParams only).
   useEffect(() => {
@@ -164,7 +166,8 @@ function HealthRecordsContent() {
       const keywordParam = searchParams.get('keyword') || '';
       const start = searchParams.get('startDate') || '';
       const end = searchParams.get('endDate') || '';
-      const patientFromUrl = searchParams.get('patientId') || selectedPatientId;
+      const familyInbox = searchParams.get('familyInbox') === 'true';
+      const patientFromUrl = familyInbox ? '' : (searchParams.get('patientId') || selectedPatientId);
       const params = new URLSearchParams();
 
       if (patientFromUrl) params.append('patientId', patientFromUrl);
@@ -181,6 +184,7 @@ function HealthRecordsContent() {
       }
       const data = await response.json();
       setRecords(data);
+      setSelectedRecordIds([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
@@ -265,6 +269,38 @@ function HealthRecordsContent() {
     updateQuery({ tag });
   };
 
+  const createSelectedShareLinks = async () => {
+    const selected = records.filter((record) => selectedRecordIds.includes(record.id) && record.documentId);
+    if (!selected.length) return;
+    setCreatingShareLinks(true);
+    try {
+      const links: string[] = [];
+      for (const record of selected) {
+        const response = await fetch(`/api/documents/${record.documentId}/share`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ label: record.title || getRecordTypeLabel(record.recordType), expiresInDays: 7 }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not create a share link');
+        links.push(data.share.shareUrl as string);
+      }
+      const message = `SanoVault records for ${selected.map((record) => `${patients[record.patientId]?.firstName || 'family member'}: ${record.title || getRecordTypeLabel(record.recordType)} — ${links[selected.indexOf(record)]}`).join('\n')}`;
+      if (typeof navigator.share === 'function') await navigator.share({ title: 'SanoVault records', text: message });
+      else {
+        await navigator.clipboard.writeText(message);
+        notify('Seven-day links copied. Share them with the doctor.', 'success');
+      }
+      setSelectedRecordIds([]);
+    } catch (err) {
+      if (!(err instanceof DOMException && err.name === 'AbortError')) {
+        notify(err instanceof Error ? err.message : 'Could not create share links', 'error');
+      }
+    } finally {
+      setCreatingShareLinks(false);
+    }
+  };
+
   const clearFilters = () => {
     setKeyword('');
     setFilterSource('');
@@ -272,7 +308,7 @@ function HealthRecordsContent() {
     setFilterTag('');
     setStartDate('');
     setEndDate('');
-    updateQuery({ keyword: '', source: '', recordType: '', tag: '', startDate: '', endDate: '' });
+    updateQuery({ keyword: '', source: '', recordType: '', tag: '', startDate: '', endDate: '', familyInbox: '' });
   };
 
   const hasActiveFilters = keyword || filterSource || filterRecordType || filterTag || startDate || endDate;
@@ -325,10 +361,14 @@ function HealthRecordsContent() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => handleTagClick('needs_review')}
+                onClick={() => {
+                  setFilterTag('needs_review');
+                  setShowFilters(true);
+                  updateQuery({ tag: 'needs_review', familyInbox: 'true', patientId: '' });
+                }}
                 className={`inline-flex min-h-12 items-center text-base font-medium ${filterTag === 'needs_review' ? 'text-ink underline' : 'text-coral hover:underline'}`}
               >
-                Needs review{needsReviewCount > 0 ? ` (${needsReviewCount} across family)` : ''}
+                Review everyone{needsReviewCount > 0 ? ` (${needsReviewCount})` : ''}
               </button>
               <Link
                 href={selectedPatientId ? `/reports/blood-summary?patientId=${selectedPatientId}` : '/reports/blood-summary'}
@@ -671,9 +711,28 @@ function HealthRecordsContent() {
                   <div className="border-b border-gray-100 px-4 py-3 text-sm text-gray-600">
                     {records.length} report{records.length !== 1 ? 's' : ''}
                   </div>
+                  {records.some((record) => record.documentId) && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-4 py-3">
+                      <p className="text-sm text-gray-600">Select reports to create individual links that expire in 7 days.</p>
+                      <button type="button" onClick={() => void createSelectedShareLinks()} disabled={!selectedRecordIds.length || creatingShareLinks} className={svBtnPrimary}>
+                        {creatingShareLinks ? 'Preparing links…' : `Share selected (${selectedRecordIds.length})`}
+                      </button>
+                    </div>
+                  )}
                   <ul className="divide-y divide-gray-100">
                     {records.map((record) => (
                       <li key={record.id} className="flex items-start gap-3 px-4 py-3">
+                        {record.documentId && (
+                          <input
+                            type="checkbox"
+                            aria-label={`Select ${record.title || getRecordTypeLabel(record.recordType)} for sharing`}
+                            checked={selectedRecordIds.includes(record.id)}
+                            onChange={(event) => setSelectedRecordIds((current) => event.target.checked
+                              ? [...current, record.id]
+                              : current.filter((id) => id !== record.id))}
+                            className="mt-1 h-5 w-5 rounded border-gray-300 text-coral focus:ring-coral"
+                          />
+                        )}
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium text-gray-950">
                             {record.title || getRecordTypeLabel(record.recordType)}

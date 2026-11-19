@@ -14,8 +14,18 @@ import 'package:sanovault/widgets/person_picker.dart';
 import 'package:sanovault/widgets/sv_page.dart';
 
 const _monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 /// The date a report is about: the document's own date, else the upload date.
@@ -45,7 +55,13 @@ List<HealthRecord> sortByDocumentDate(List<HealthRecord> records) {
 }
 
 class ReportsPage extends StatefulWidget {
-  const ReportsPage({super.key, this.patientId, this.tag, this.onNeedsReviewCountChanged, this.needsReviewCount = 0});
+  const ReportsPage({
+    super.key,
+    this.patientId,
+    this.tag,
+    this.onNeedsReviewCountChanged,
+    this.needsReviewCount = 0,
+  });
   final String? patientId;
   final String? tag;
   final VoidCallback? onNeedsReviewCountChanged;
@@ -62,6 +78,7 @@ class _ReportsPageState extends State<ReportsPage>
   late String? _tag = widget.tag;
   String _query = '';
   bool _needsReviewOnly = false;
+  bool _familyReviewInbox = false;
   String? _error;
   bool _loadedOnce = false;
   bool _refreshing = false;
@@ -115,14 +132,20 @@ class _ReportsPageState extends State<ReportsPage>
   Future<void> _load() async {
     final generation = ++_loadGeneration;
     final api = SessionScope.of(context).api;
-    final patientId = _patientId;
-    final plain = _query.isEmpty && !_needsReviewOnly && _tag == null;
+    final requestedPatientId = _familyReviewInbox ? null : _patientId;
+    final plain =
+        _query.isEmpty &&
+        !_needsReviewOnly &&
+        _tag == null &&
+        !_familyReviewInbox;
     setState(() {
       _refreshing = true;
       _error = null;
     });
     if (plain && !_loadedOnce) {
-      final cached = await api.cachedHealthRecords(patientId: patientId);
+      final cached = await api.cachedHealthRecords(
+        patientId: requestedPatientId,
+      );
       if (!mounted || generation != _loadGeneration) return;
       if (cached != null) {
         setState(() {
@@ -133,13 +156,19 @@ class _ReportsPageState extends State<ReportsPage>
     }
     try {
       final records = await api.healthRecords(
-        patientId: patientId,
+        patientId: requestedPatientId,
         keyword: _query,
         tag: _tag ?? (_needsReviewOnly ? 'needs_review' : null),
       );
       if (!mounted || generation != _loadGeneration) return;
       setState(() {
-        _records = sortByDocumentDate(_needsReviewOnly ? records.where((record) => record.tags.contains('needs_review')).toList() : records);
+        _records = sortByDocumentDate(
+          _needsReviewOnly || _familyReviewInbox
+              ? records
+                    .where((record) => record.tags.contains('needs_review'))
+                    .toList()
+              : records,
+        );
         _loadedOnce = true;
         _refreshing = false;
       });
@@ -233,7 +262,11 @@ class _ReportsPageState extends State<ReportsPage>
                 ),
             ],
           ),
-          subtitle: Text(record.source),
+          subtitle: Text(
+            _familyReviewInbox
+                ? '${people.where((person) => person.id == record.patientId).map((person) => [person.firstName, person.lastName].whereType<String>().where((name) => name.isNotEmpty).join(' ')).firstWhere((name) => name.isNotEmpty, orElse: () => 'Family member')} · ${record.source}'
+                : record.source,
+          ),
           additionalInfo: Text(_dateLabel(record)),
           trailing: record.tags.contains('needs_review')
               ? CupertinoButton(
@@ -274,35 +307,63 @@ class _ReportsPageState extends State<ReportsPage>
       ),
       child: Column(
         children: [
-          PersonPicker(
-            people: people,
-            selectedId: _patientId,
-            loading: peopleLoading && people.isEmpty,
-            onSelected: (id) {
-              setState(() {
-                _patientId = id;
-                _records = const [];
-                _loadedOnce = false;
-              });
-              AppPreferences().setLastPatientId(id);
-              _load();
-            },
-          ),
-          if (widget.needsReviewCount > 0)
+          if (!_familyReviewInbox)
+            PersonPicker(
+              people: people,
+              selectedId: _patientId,
+              loading: peopleLoading && people.isEmpty,
+              onSelected: (id) {
+                setState(() {
+                  _patientId = id;
+                  _records = const [];
+                  _loadedOnce = false;
+                });
+                AppPreferences().setLastPatientId(id);
+                _load();
+              },
+            ),
+          if (people.length > 1 || widget.needsReviewCount > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  '${widget.needsReviewCount} awaiting review across your family · reports below are filtered by person',
-                  style: const TextStyle(color: SvColors.slate, fontSize: 13),
+                child: CupertinoButton(
+                  padding: EdgeInsets.zero,
+                  onPressed: () {
+                    setState(() {
+                      _familyReviewInbox = !_familyReviewInbox;
+                      _needsReviewOnly = _familyReviewInbox;
+                    });
+                    _load();
+                  },
+                  child: Text(
+                    _familyReviewInbox
+                        ? 'Showing review items for everyone · Show selected person'
+                        : '${widget.needsReviewCount} awaiting review · Review everyone',
+                  ),
                 ),
               ),
             ),
           if (_tag != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(children: [Expanded(child: Text('Topic: ${_tag!.replaceAll('_', ' ')}', style: const TextStyle(color: SvColors.brandStrong))), CupertinoButton(onPressed: () { setState(() => _tag = null); _load(); }, child: const Text('Clear'))]),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Topic: ${_tag!.replaceAll('_', ' ')}',
+                      style: const TextStyle(color: SvColors.brandStrong),
+                    ),
+                  ),
+                  CupertinoButton(
+                    onPressed: () {
+                      setState(() => _tag = null);
+                      _load();
+                    },
+                    child: const Text('Clear'),
+                  ),
+                ],
+              ),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -314,7 +375,9 @@ class _ReportsPageState extends State<ReportsPage>
                     vertical: 6,
                   ),
                   minimumSize: const Size(0, 32),
-                  color: _needsReviewOnly ? SvColors.primaryButton : SvColors.brandTint,
+                  color: _needsReviewOnly
+                      ? SvColors.primaryButton
+                      : SvColors.brandTint,
                   onPressed: () {
                     setState(() => _needsReviewOnly = !_needsReviewOnly);
                     _load();
@@ -358,11 +421,13 @@ class _ReportsPageState extends State<ReportsPage>
               child: CupertinoActivityIndicator(),
             )
           else if (_records.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(24),
+            Padding(
+              padding: const EdgeInsets.all(24),
               child: Text(
-                'No matching reports. Tap + to add one.',
-                style: TextStyle(color: SvColors.slate),
+                _needsReviewOnly
+                    ? 'You’re all caught up.'
+                    : 'No matching reports. Tap + to add one.',
+                style: const TextStyle(color: SvColors.slate),
               ),
             )
           else

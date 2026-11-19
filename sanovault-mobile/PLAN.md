@@ -1,6 +1,6 @@
 # SanoVault Mobile: scope, architecture and status
 
-The phone, iPad and Mac experience of SanoVault. The website in `../sanovault-web` is both the desktop experience and the API. This file is the status and roadmap; how to build and release is in [README.md](./README.md); visual and interaction rules are in [../DESIGN.md](../DESIGN.md).
+The phone, iPad and Mac experience of SanoVault. The website in `../sanovault-web` is both the desktop experience and the API. This file tracks mobile status and open work. See the [product roadmap](../ROADMAP.md) for cross-platform priorities, the [mobile README](./README.md) for build and release steps, and [DESIGN.md](../DESIGN.md) for visual and interaction rules.
 
 ## Principles
 
@@ -32,7 +32,7 @@ Home · Reports · Log · Medicines · More. See [../DESIGN.md](../DESIGN.md#nav
 | Home, households, invites, add person, person profile and edit | Done |
 | Reports: list by document date with month headers, search, needs-review filter, detail, document viewer, offline copies | Done |
 | Add a report: scan, photos, files; OCR, classify, tag; password-protected PDFs; offline queue | Done |
-| Share-sheet import (iOS/Android) | Done; PDFs are unlocked on the server with the person's saved passwords |
+| Share-sheet import | Works on iOS. Implemented on Android and awaiting device testing. PDFs are unlocked on the server with the person's saved passwords. |
 | Medicines: list, scan a label, review before saving, mark as stopped | Done |
 | Log tab; Symptoms & Notes (edit, delete, backdate, grouped by date); Blood pressure (edit, delete, 7/30/90-day history, average); Height and weight; Vaccinations | Done |
 | Doctor packet | Done |
@@ -40,22 +40,18 @@ Home · Reports · Log · Medicines · More. See [../DESIGN.md](../DESIGN.md#nav
 | macOS Folder Check | Done; see [../FOLDER-CHECK.md](../FOLDER-CHECK.md) |
 | Teal palette and new navigation | Done, awaiting on-device visual review |
 | Apple Health / Health Connect blood-pressure sync (server endpoint exists) | Not started in the app |
-| Push notifications (device registration endpoint exists) | Not started in the app |
+| Push notifications for report review and medicine reorder | Implemented in the current workspace. Verify delivery and permissions on device and in the release build. |
 
 ## Open work
 
-Ordered by value.
+Use the [product roadmap](../ROADMAP.md) to sequence cross-platform work.
 
-1. **On-device review** of the new palette, Log tab, Reports and Symptoms & Notes screens; time the BP and share flows before and after the speed work.
-2. **Needs-review inbox**: a count badge on the Reports tab and quick clearing of imported items.
-3. **Medicine reminders**: local notifications for doses and refills.
-4. **Blood-pressure trends**: chart, plus Apple Health / Health Connect sync.
-5. **Editing offline items**: allow changing a note or reading that has not synced yet (today the app asks the person to wait).
-6. **Accessibility pass**: explicit screen-reader labels, large-text layouts, contrast audit of every screen.
-7. **Dirty-form guard** when switching person mid-entry; consistent loading, empty and error states across the remaining screens.
-8. **Consolidate the cache**: it currently uses secure storage for all JSON; a lighter store may be faster for large lists.
-9. **Tests**: ordering and models are covered; add widget tests for the Log, Reports and Symptoms screens.
-10. **Dependency upgrades**: many packages have newer versions.
+1. **P0 capture verification.** Phone-camera scanning and iOS share-sheet import already work. Verify Android share-sheet import on device, including fresh sign-in, explicit person selection, offline retry, and password-protected PDFs. Time first capture and retrieval and review the palette and navigation on device.
+2. **P0 review inbox.** Build on the existing count and filtered list. Add a cross-person queue, quick corrections, and notification entry. Verify report-review push delivery on both platforms and keep notification text generic.
+3. **P0 visit handoff.** Surface the doctor packet and scoped browser sharing from the relevant person's records. Test the recipient path on a phone browser.
+4. **P0 accessibility on core flows.** Verify screen-reader labels, large text, contrast, and clear loading, empty, and error states. Guard unsaved changes when switching person mid-entry.
+5. **P1 recurring care.** Support person-scoped caregiver roles, timeline and source-linked summaries as their shared web/API work lands. Verify the in-progress medicine reorder notifications. Validate demand for dose reminders separately.
+6. **Later mobile improvements.** Offline editing for queued notes and readings, blood-pressure charts and Apple Health / Health Connect sync, broader accessibility, cache performance for large lists, widget coverage for Log, Reports and Symptoms, and dependency upgrades.
 
 ## Decisions on record
 

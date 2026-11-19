@@ -218,6 +218,106 @@ class _MedicinesPageState extends State<MedicinesPage> {
     }
   }
 
+  Future<void> _manageReorder(Medication med) async {
+    if (_busy) return;
+    final action = await showCupertinoModalPopup<String>(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        title: Text('Reorder ${med.name}?'),
+        message: const Text(
+          'Choose a rough reminder interval. You can change it any time.',
+        ),
+        actions: [
+          for (final days in [7, 14, 30, 60, 90])
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(context, 'schedule:$days'),
+              child: Text('Remind me every ${_intervalLabel(days)}'),
+            ),
+          if (med.reorderIntervalDays != null && med.reorderStatus != 'ordered')
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(context, 'ordered'),
+              child: const Text('I ordered it'),
+            ),
+          if (med.reorderIntervalDays != null)
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(context, 'received'),
+              child: const Text('I received it'),
+            ),
+          if (med.reorderIntervalDays != null)
+            CupertinoActionSheetAction(
+              isDestructiveAction: true,
+              onPressed: () => Navigator.pop(context, 'clear'),
+              child: const Text('Turn off reorder reminders'),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    final now = DateTime.now();
+    final body = <String, dynamic>{};
+    if (action.startsWith('schedule:')) {
+      final days = int.parse(action.substring('schedule:'.length));
+      body.addAll({
+        'reorderIntervalDays': days,
+        'reorderNextDate': formatIsoDate(now.add(Duration(days: days))),
+        'reorderStatus': 'ready',
+        'reorderNotifiedDate': null,
+      });
+    } else if (action == 'ordered') {
+      body['reorderStatus'] = 'ordered';
+    } else if (action == 'received') {
+      final days = med.reorderIntervalDays!;
+      body.addAll({
+        'reorderStatus': 'ready',
+        'reorderNextDate': formatIsoDate(now.add(Duration(days: days))),
+        'reorderNotifiedDate': null,
+      });
+    } else if (action == 'clear') {
+      body.addAll({
+        'reorderIntervalDays': null,
+        'reorderNextDate': null,
+        'reorderNotifiedDate': null,
+        'reorderStatus': 'ready',
+      });
+    }
+    setState(() => _busy = true);
+    try {
+      final updated = await SessionScope.of(context).api
+          .updateMedication(med.id, body);
+      if (!mounted) return;
+      setState(() {
+        _meds = _meds
+            .map((item) => item.id == med.id ? updated : item)
+            .toList();
+      });
+    } catch (caught) {
+      if (mounted) setState(() => _error = caught.toString());
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  String _intervalLabel(int days) => days == 7
+      ? 'a week'
+      : days == 14
+      ? '2 weeks'
+      : days == 30
+      ? 'a month'
+      : '$days days';
+
+  String _reorderLabel(Medication med) {
+    if (med.reorderIntervalDays == null) return 'Set reorder reminder';
+    if (med.reorderStatus == 'ordered') return 'Ordered · mark received';
+    final due = DateTime.tryParse(med.reorderNextDate ?? '');
+    if (due != null && !due.isAfter(DateTime.now()))
+      return 'Check supply · reminder due';
+    return 'Remind every ${_intervalLabel(med.reorderIntervalDays!)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final active = _meds.where((med) => med.isActive).toList();
@@ -285,11 +385,24 @@ class _MedicinesPageState extends State<MedicinesPage> {
                   for (final med in active)
                     CupertinoListTile(
                       title: Text(med.name),
-                      subtitle: Text(med.line),
-                      trailing: CupertinoButton(
-                        padding: EdgeInsets.zero,
-                        onPressed: () => _stop(med),
-                        child: const Text('Stop'),
+                      subtitle: Text(
+                        '${med.line}\n${_reorderLabel(med)}',
+                        maxLines: 2,
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CupertinoButton(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            onPressed: _busy ? null : () => _manageReorder(med),
+                            child: const Text('Reorder'),
+                          ),
+                          CupertinoButton(
+                            padding: EdgeInsets.zero,
+                            onPressed: _busy ? null : () => _stop(med),
+                            child: const Text('Stop'),
+                          ),
+                        ],
                       ),
                     ),
               ],

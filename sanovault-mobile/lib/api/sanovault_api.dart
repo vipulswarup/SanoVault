@@ -251,8 +251,7 @@ class SanoVaultApi {
   }
 
   /// Forget the cached people list, e.g. after switching family folder.
-  Future<void> forgetPeopleCache() async =>
-      _offline?.removeJson('patients');
+  Future<void> forgetPeopleCache() async => _offline?.removeJson('patients');
 
   /// People from the on-device cache only; null when nothing is cached yet.
   Future<List<Person>?> cachedPatients() async {
@@ -295,16 +294,21 @@ class SanoVaultApi {
 
   Future<PatientOverviewData?> cachedPatientOverview(String id) async {
     final cached = await _offline?.readJson('patient.overview.$id');
-    return cached is Map ? PatientOverviewData.fromJson(Map<String, dynamic>.from(cached)) : null;
+    return cached is Map
+        ? PatientOverviewData.fromJson(Map<String, dynamic>.from(cached))
+        : null;
   }
 
   Future<PatientOverviewData> patientOverview(String id) async {
     try {
-      final json = Map<String, dynamic>.from(await _client.get('/api/patients/$id/overview') as Map);
+      final json = Map<String, dynamic>.from(
+        await _client.get('/api/patients/$id/overview') as Map,
+      );
       await _offline?.writeJson('patient.overview.$id', json);
       return PatientOverviewData.fromJson(json);
     } catch (caught) {
-      if (caught is ApiException && [401, 403, 404].contains(caught.statusCode)) {
+      if (caught is ApiException &&
+          [401, 403, 404].contains(caught.statusCode)) {
         await _offline?.removeJson('patient.overview.$id');
       }
       rethrow;
@@ -312,7 +316,13 @@ class SanoVaultApi {
   }
 
   Future<Map<String, dynamic>> generatePatientCaseSummary(String id) async =>
-    Map<String, dynamic>.from(await _client.post('/api/patients/$id/overview', null, const Duration(seconds: 60)) as Map);
+      Map<String, dynamic>.from(
+        await _client.post(
+          '/api/patients/$id/overview',
+          null,
+          const Duration(seconds: 60),
+        ) as Map,
+      );
 
   Future<List<HealthRecord>> healthRecords({
     String? patientId,
@@ -371,11 +381,9 @@ class SanoVaultApi {
   }
 
   Future<String> reportSummary(String id, {bool force = false}) async {
-    final result = await _client.post(
-      '/api/health-records/$id/summary',
-      {'force': force},
-      const Duration(seconds: 60),
-    ) as Map<String, dynamic>;
+    final result = await _client.post('/api/health-records/$id/summary', {
+      'force': force,
+    }, const Duration(seconds: 60)) as Map<String, dynamic>;
     return result['summary'] as String;
   }
 
@@ -596,18 +604,12 @@ class SanoVaultApi {
     );
   }
 
-  Future<BloodPressureWeek> bloodPressure(
-    String patientId, {
-    int? days,
-  }) async {
+  Future<BloodPressureWeek> bloodPressure(String patientId, {int? days}) async {
     final key = 'bp.$patientId';
     try {
       final json = await _client.get(
         '/api/vitals/blood-pressure',
-        query: {
-          'patientId': patientId,
-          if (days != null) 'days': '$days',
-        },
+        query: {'patientId': patientId, if (days != null) 'days': '$days'},
       ) as Map<String, dynamic>;
       // Only the default window is cached so offline view stays consistent.
       if (days == null) await _offline?.writeJson(key, json);
@@ -701,8 +703,9 @@ class SanoVaultApi {
     required String readingId,
     required String patientId,
   }) async {
-    final json = await _client.delete('/api/vitals/blood-pressure/$readingId')
-        as Map<String, dynamic>;
+    final json = await _client.delete(
+      '/api/vitals/blood-pressure/$readingId',
+    ) as Map<String, dynamic>;
     await _offline?.writeJson('bp.$patientId', json);
     return BloodPressureWeek.fromJson(json);
   }
@@ -1055,8 +1058,20 @@ class SanoVaultApi {
     }
   }
 
-  Future<void> registerDevice(String token, String platform) async {
-    await _client.post('/api/devices', {'token': token, 'platform': platform});
+  Future<void> registerDevice(
+    String token,
+    String platform, {
+    String provider = 'expo',
+  }) async {
+    await _client.post('/api/devices', {
+      'token': token,
+      'platform': platform,
+      'provider': provider,
+    });
+  }
+
+  Future<void> unregisterDevice(String token) async {
+    await _client.delete('/api/devices', body: {'token': token});
   }
 
   String _requireToken(Map<String, dynamic> json) {

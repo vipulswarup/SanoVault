@@ -112,7 +112,7 @@ export default function PersonalHealthRecordPage() {
             In SanoVault you can upload PDFs, photos and office files, and scan paper with your phone. Records can be filed as lab reports, prescriptions, consultation notes, imaging reports, discharge summaries, vaccination records, vitals, identity documents, or other.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            Beside the documents, you can keep a medicine list, log blood pressure, record vaccinations, and keep visit notes. After linking a WhatsApp number, you can forward a report to SanoVault and choose who it belongs to.
+            Beside the documents, you can keep a medicine list, log blood pressure, record vaccinations, and keep visit notes.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Family health records</h2>

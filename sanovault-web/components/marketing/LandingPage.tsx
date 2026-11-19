@@ -59,7 +59,7 @@ const STEPS = [
     step: "2",
     title: "Add the records you have",
     description:
-      "Upload PDFs and photos, or scan paper with your phone. After linking a number, you can also forward files to SanoVault on WhatsApp.",
+      "Upload PDFs and photos, or scan paper with your phone.",
   },
   {
     step: "3",

@@ -114,7 +114,7 @@ export default function ComparisonPage() {
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Who SanoVault suits, and who should look elsewhere</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            SanoVault suits families who want one folder for lab reports, prescriptions, imaging reports, discharge summaries, vaccination records and a medicine list, from any hospital or lab, including old paper. You can scan with a phone camera, forward files on WhatsApp after linking a number, invite other adults to the family folder, and share a specific document with a time-limited link you can revoke. It is free during the beta.
+            SanoVault suits families who want one folder for lab reports, prescriptions, imaging reports, discharge summaries, vaccination records and a medicine list, from any hospital or lab, including old paper. You can scan with a phone camera, invite other adults to the family folder, and share a specific document with a time-limited link you can revoke. It is free during the beta.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
             If you want records from participating hospitals to appear automatically, use an ABHA-linked, ABDM-compatible app instead; SanoVault does not do that. SanoVault is in beta, is not certified under HIPAA, GDPR or India’s DPDP Act, is not end-to-end encrypted and does not promise India-only storage. See the{' '}

@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:sanovault/api/api_config.dart';
 import 'package:sanovault/api/api_exception.dart';
 import 'package:sanovault/api/models.dart';
@@ -30,6 +32,8 @@ class SessionController extends ChangeNotifier {
   SessionStatus status = SessionStatus.restoring;
   Profile? profile;
   String? error;
+  StreamSubscription<String>? _pushTokenSubscription;
+  String? _registeredPushToken;
 
   Future<void> restore() async {
     error = null;
@@ -164,6 +168,14 @@ class SessionController extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
+    await _pushTokenSubscription?.cancel();
+    _pushTokenSubscription = null;
+    if (_registeredPushToken != null) {
+      try {
+        await api.unregisterDevice(_registeredPushToken!);
+      } catch (_) {}
+      _registeredPushToken = null;
+    }
     try {
       await api.revokeSession();
     } catch (_) {}
@@ -214,6 +226,7 @@ class SessionController extends ChangeNotifier {
       status = SessionStatus.ready;
       if (!api.usedOfflineData) await offline.markOnline();
       notifyListeners();
+      if (!api.usedOfflineData) unawaited(_registerPushDevice());
       // Warm the people list so every screen opens with it, and retry additions
       // recorded while offline, without keeping the first screen waiting.
       unawaited(people.ensure().then((_) {}).catchError((Object _) {}));
@@ -235,6 +248,89 @@ class SessionController extends ChangeNotifier {
       error = 'Could not restore your session.';
       status = SessionStatus.signedOut;
       notifyListeners();
+    }
+  }
+
+  Future<void> _registerPushDevice() async {
+    if (!Platform.isIOS && !Platform.isAndroid) return;
+    try {
+      if (Firebase.apps.isEmpty) await Firebase.initializeApp();
+      final messaging = FirebaseMessaging.instance;
+      final settings = await messaging.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
+      if (settings.authorizationStatus != AuthorizationStatus.authorized &&
+          settings.authorizationStatus != AuthorizationStatus.provisional) {
+        debugPrint(
+          '[push-debug] permission not granted: ${settings.authorizationStatus.name}',
+        );
+        return;
+      }
+      if (Platform.isIOS) {
+        await messaging.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+
+        // Firebase requires the APNs token before making FCM registration calls
+        // on iOS. APNs registration can complete asynchronously after launch.
+        String? apnsToken;
+        for (var attempt = 0; attempt < 20 && apnsToken == null; attempt++) {
+          apnsToken = await messaging.getAPNSToken();
+          if (apnsToken == null)
+            await Future<void>.delayed(const Duration(milliseconds: 500));
+        }
+        if (apnsToken == null) {
+          debugPrint('[push-debug] APNs token unavailable after 10 seconds');
+          return;
+        }
+        debugPrint('[push-debug] APNs token available');
+      }
+      final token = await messaging.getToken();
+      if (token == null || token.isEmpty) {
+        debugPrint('[push-debug] FCM token was empty');
+        return;
+      }
+      debugPrint('[push-debug] FCM token acquired');
+      await api.registerDevice(
+        token,
+        Platform.isIOS ? 'ios' : 'android',
+        provider: 'fcm',
+      );
+      debugPrint('[push-debug] device token registration succeeded');
+      _registeredPushToken = token;
+      _pushTokenSubscription ??= messaging.onTokenRefresh.listen(
+        (nextToken) {
+          _registeredPushToken = nextToken;
+          unawaited(
+            api
+                .registerDevice(
+                  nextToken,
+                  Platform.isIOS ? 'ios' : 'android',
+                  provider: 'fcm',
+                )
+                .then(
+                  (_) => debugPrint('[push-debug] refreshed token registered'),
+                )
+                .catchError((Object error) {
+                  debugPrint(
+                    '[push-debug] refreshed token registration failed: ${error.runtimeType}',
+                  );
+                }),
+          );
+        },
+        onError: (Object error) {
+          debugPrint('[push-debug] token refresh failed: ${error.runtimeType}');
+        },
+      );
+    } catch (error) {
+      final detail = error is FirebaseException
+          ? error.code
+          : error.runtimeType;
+      debugPrint('[push-debug] registration failed: $detail');
     }
   }
 }

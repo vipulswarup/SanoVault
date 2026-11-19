@@ -1,6 +1,6 @@
 # SanoVault
 
-> SanoVault is a free (beta) personal health record app for Indian families. Each family has a folder where members can upload or scan lab reports, prescriptions, discharge summaries and other medical papers, keep a medicine list for each person, forward files by WhatsApp after linking a number, and create time-limited share links. It is free during the beta; AI extraction and summaries may become paid later.
+> SanoVault is a free (beta) personal health record app for Indian families. Each family has a folder where members can upload or scan lab reports, prescriptions, discharge summaries and other medical papers, keep a medicine list for each person, and create time-limited share links. It is free during the beta; AI extraction and summaries may become paid later.
 
 ## Who it is for, and what it is not
 

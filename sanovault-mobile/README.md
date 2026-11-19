@@ -10,9 +10,9 @@ Home with one card per person; Reports (sorted by document date); a Log tab for 
 
 ## Version
 
-Prepared store release in `pubspec.yaml`: **0.0.4+202** (version name `0.0.4`, build number `202`). This sets iOS/macOS bundle version and Android version name/code through Flutter's build configuration.
+Prepared store release in `pubspec.yaml`: **4.1.1+411** (version name `4.1.1`, build number `411`). This sets iOS/macOS bundle version and Android version name/code through Flutter's build configuration. The iOS Share Extension uses the same version.
 
-Release notes and packaging status: [0.0.4 / build 202](./releases/0.0.4+202.md).
+Release notes and packaging status: [4.1.1 / build 411](./releases/4.1.1+411.md).
 
 ## Run (debug)
 

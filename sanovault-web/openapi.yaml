@@ -692,6 +692,39 @@ paths:
                   enum:
                   - ios
                   - android
+                provider:
+                  type: string
+                  enum:
+                  - expo
+                  - fcm
+                  default: expo
+    delete:
+      summary: Unregister push device token
+      tags:
+      - Account
+      security:
+      - cookieSession: []
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - token
+              properties:
+                token:
+                  type: string
+                  minLength: 8
+                  maxLength: 4096
+      responses:
+        '200':
+          description: Unregistered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok'
   /dashboard:
     get:
       summary: Active household home payload

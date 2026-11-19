@@ -326,6 +326,9 @@ class Medication {
     this.prescribedBy,
     this.instructions,
     this.indication,
+    this.reorderIntervalDays,
+    this.reorderNextDate,
+    this.reorderStatus = 'ready',
   });
 
   final String id;
@@ -340,6 +343,9 @@ class Medication {
   final String? prescribedBy;
   final String? instructions;
   final String? indication;
+  final int? reorderIntervalDays;
+  final String? reorderNextDate;
+  final String reorderStatus;
 
   String get line => '$name · $dosage · $frequency';
 
@@ -357,6 +363,9 @@ class Medication {
       prescribedBy: json['prescribedBy'] as String?,
       instructions: json['instructions'] as String?,
       indication: json['indication'] as String?,
+      reorderIntervalDays: (json['reorderIntervalDays'] as num?)?.toInt(),
+      reorderNextDate: _string(json['reorderNextDate']),
+      reorderStatus: json['reorderStatus'] as String? ?? 'ready',
     );
   }
 }

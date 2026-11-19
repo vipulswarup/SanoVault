@@ -14,7 +14,11 @@ class ApiClient {
   final String baseUrl;
   final TokenReader readToken;
 
-  Future<dynamic> get(String path, {Map<String, String?>? query, Duration? timeout}) {
+  Future<dynamic> get(
+    String path, {
+    Map<String, String?>? query,
+    Duration? timeout,
+  }) {
     return _send('GET', path, query: query, timeout: timeout);
   }
 
@@ -22,11 +26,14 @@ class ApiClient {
     return _send('POST', path, body: body, timeout: timeout);
   }
 
-  Future<dynamic> put(String path, [Object? body]) => _send('PUT', path, body: body);
+  Future<dynamic> put(String path, [Object? body]) =>
+      _send('PUT', path, body: body);
 
-  Future<dynamic> patch(String path, [Object? body]) => _send('PATCH', path, body: body);
+  Future<dynamic> patch(String path, [Object? body]) =>
+      _send('PATCH', path, body: body);
 
-  Future<dynamic> delete(String path) => _send('DELETE', path);
+  Future<dynamic> delete(String path, {Object? body}) =>
+      _send('DELETE', path, body: body);
 
   Future<List<int>> getBytes(String path, {Map<String, String?>? query}) async {
     final response = await _raw('GET', path, query: query);
@@ -54,20 +61,27 @@ class ApiClient {
       request.headers['Authorization'] = 'Bearer $token';
     }
     if (fields != null) request.fields.addAll(fields);
-    final resolvedType = lookupMimeType(filename, headerBytes: bytes) ?? contentType;
-    request.files.add(http.MultipartFile.fromBytes(
-      field,
-      bytes,
-      filename: filename,
-      contentType: MediaType.parse(resolvedType),
-    ));
+    final resolvedType =
+        lookupMimeType(filename, headerBytes: bytes) ?? contentType;
+    request.files.add(
+      http.MultipartFile.fromBytes(
+        field,
+        bytes,
+        filename: filename,
+        contentType: MediaType.parse(resolvedType),
+      ),
+    );
     try {
-      final streamed = await request.send().timeout(timeout ?? const Duration(seconds: 60));
+      final streamed = await request.send().timeout(
+        timeout ?? const Duration(seconds: 60),
+      );
       final response = await http.Response.fromStream(streamed);
       return _decodeSuccess(response);
     } catch (caught) {
       if (caught is ApiException) rethrow;
-      throw const ApiException('Could not reach SanoVault. Check your connection.');
+      throw const ApiException(
+        'Could not reach SanoVault. Check your connection.',
+      );
     }
   }
 
@@ -79,11 +93,19 @@ class ApiClient {
     Duration? timeout,
   }) async {
     try {
-      final response = await _raw(method, path, body: body, query: query, timeout: timeout);
+      final response = await _raw(
+        method,
+        path,
+        body: body,
+        query: query,
+        timeout: timeout,
+      );
       return _decodeSuccess(response);
     } catch (caught) {
       if (caught is ApiException) rethrow;
-      throw const ApiException('Could not reach SanoVault. Check your connection.');
+      throw const ApiException(
+        'Could not reach SanoVault. Check your connection.',
+      );
     }
   }
 
@@ -100,7 +122,8 @@ class ApiClient {
           ? null
           : {
               for (final entry in query.entries)
-                if (entry.value != null && entry.value!.isNotEmpty) entry.key: entry.value,
+                if (entry.value != null && entry.value!.isNotEmpty)
+                  entry.key: entry.value,
             },
     );
     final request = http.Request(method, uri);
@@ -114,7 +137,9 @@ class ApiClient {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
     }
-    final streamed = await request.send().timeout(timeout ?? const Duration(seconds: 30));
+    final streamed = await request.send().timeout(
+      timeout ?? const Duration(seconds: 30),
+    );
     return http.Response.fromStream(streamed);
   }
 
@@ -135,7 +160,10 @@ class ApiClient {
       try {
         final decoded = jsonDecode(response.body);
         if (decoded is Map<String, dynamic>) {
-          message = (decoded['error'] as String?) ?? (decoded['message'] as String?) ?? message;
+          message =
+              (decoded['error'] as String?) ??
+              (decoded['message'] as String?) ??
+              message;
           code = decoded['code'] as String?;
         }
       } catch (_) {}
