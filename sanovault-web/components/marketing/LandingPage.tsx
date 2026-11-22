@@ -9,7 +9,7 @@ import {
   SITE_TAGLINE,
 } from "@/lib/site";
 import { FaqSection } from "@/components/marketing/FaqSection";
-import { AppStoreBadge } from "@/components/marketing/AppStoreBadge";
+import { AppDownloadBadges } from "@/components/marketing/AppDownloadBadges";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import {
   MarketingCta,
@@ -250,7 +250,7 @@ export function LandingPage() {
 
               </div>
               <div className="mt-4">
-                <AppStoreBadge />
+                <AppDownloadBadges />
               </div>
             </div>
 
