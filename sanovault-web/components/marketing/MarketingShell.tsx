@@ -27,7 +27,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               aria-label="Topics"
             >
               <Link
-                href="/personal-health-record-app-india"
+                href="/personal-health-record-app"
                 className="rounded-lg px-3 py-2 text-sm font-medium text-slate hover:bg-white hover:text-ink"
               >
                 Personal health record
@@ -43,12 +43,6 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
                 className="rounded-lg px-3 py-2 text-sm font-medium text-slate hover:bg-white hover:text-ink"
               >
                 Guides
-              </Link>
-              <Link
-                href="/guides/abha-vs-personal-health-record"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate hover:bg-white hover:text-ink"
-              >
-                ABHA vs PHR
               </Link>
             </nav>
           </div>
@@ -90,7 +84,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           </p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
             <Link
-              href="/personal-health-record-app-india"
+              href="/personal-health-record-app"
               className="hover:text-ink"
             >
               Personal health record
@@ -106,12 +100,6 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               className="hover:text-ink"
             >
               How to organise medical records
-            </Link>
-            <Link
-              href="/guides/abha-vs-personal-health-record"
-              className="hover:text-ink"
-            >
-              ABHA vs personal health record
             </Link>
             <Link
               href="/guides/scan-old-medical-reports"

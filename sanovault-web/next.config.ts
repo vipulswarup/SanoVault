@@ -97,12 +97,35 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return process.env.NODE_ENV === 'production' ? [{
-      source: '/:path*',
-      has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
-      destination: 'https://www.sanovault.com/:path*',
-      permanent: true,
-    }] : [];
+    const publicPositioningRedirects = [
+      {
+        source: '/personal-health-record-app-india',
+        destination: '/personal-health-record-app',
+        permanent: true,
+      },
+      {
+        source: '/best-personal-health-record-apps-india',
+        destination: '/personal-health-record-app',
+        permanent: true,
+      },
+      {
+        source: '/guides/abha-vs-personal-health-record',
+        destination: '/personal-health-record-app',
+        permanent: true,
+      },
+    ];
+
+    return process.env.NODE_ENV === 'production'
+      ? [
+          ...publicPositioningRedirects,
+          {
+            source: '/:path*',
+            has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
+            destination: 'https://www.sanovault.com/:path*',
+            permanent: true,
+          },
+        ]
+      : publicPositioningRedirects;
   },
   async headers() {
     return [

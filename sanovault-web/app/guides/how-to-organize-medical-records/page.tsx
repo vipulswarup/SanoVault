@@ -9,7 +9,7 @@ import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, publicPageMetadata, type Br
 
 const TITLE = 'How to Organize Your Medical Records | SanoVault';
 const DESCRIPTION =
-  "A practical guide to organising medical records in India: which papers to keep, how to digitise old reports, name files, and prepare for a doctor visit.";
+  "A practical guide to organising medical records: which papers to keep, how to digitise old reports, name files, and prepare for a doctor visit.";
 const PATH = '/guides/how-to-organize-medical-records';
 
 const CRUMBS: BreadcrumbItem[] = [
@@ -168,7 +168,7 @@ export default function OrganizeMedicalRecordsGuidePage() {
           <p className="mt-3 text-base leading-7 text-blue-slate">
             For a fuller checklist, see{' '}
             <Link href="/guides/is-it-safe-to-store-medical-records-online" className="font-medium text-coral hover:underline">is it safe to store medical records online</Link>.
-            {' '}India&apos;s Digital Personal Data Protection Act (DPDP) governs personal data in many contexts; this guide is not legal advice. Treat health files as confidential regardless of which tool you use.
+            Privacy rules depend on where you live and which services you use. This guide is not legal advice; treat health files as confidential regardless of which tool you use.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">What to take to a doctor visit</h2>
@@ -189,13 +189,13 @@ export default function OrganizeMedicalRecordsGuidePage() {
           <h2 className="mt-12 text-2xl font-bold tracking-tight">When a personal health record app helps</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
             Folders and paper work until the volume grows, several people are involved, or you need a medicine list and last month&apos;s PDF on a clinic morning. A{' '}
-            <Link href="/personal-health-record-app-india" className="font-medium text-coral hover:underline">
+            <Link href="/personal-health-record-app" className="font-medium text-coral hover:underline">
               personal health record app
             </Link>
             {' '}can store uploads against each person, keep medicines beside the files, and produce a short set for a visit.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            SanoVault is one such folder for Indian families: you upload or scan reports, file them per person, and share a specific document only when you choose. It does not fetch records from ABHA or from hospital portals. It does not give medical advice. If you use it, read how{' '}
+            SanoVault is one such folder for families: you upload or scan reports, file them per person, and share a specific document only when you choose. It does not fetch records from hospital portals or give medical advice. If you use it, read how{' '}
             <Link href="/privacy" className="font-medium text-coral hover:underline">records are handled</Link>
             {' '}first.
           </p>

@@ -48,7 +48,7 @@ export default function AboutPage() {
           <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-coral">About</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">About SanoVault</h1>
           <p className="mt-4 text-lg leading-7 text-blue-slate">
-            SanoVault is a personal health record for Indian families: one place to keep the lab reports, prescriptions, scans and medicines that otherwise end up in drawers, email and WhatsApp.
+            SanoVault is a personal health record for families: one place to keep lab reports, prescriptions, scans and medicines from different providers.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Who builds SanoVault</h2>
@@ -81,12 +81,7 @@ export default function AboutPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-blue-slate">
             <li>It is a place to keep the records you already have, filed per person in a family folder.</li>
             <li>It does not give medical advice.</li>
-            <li>It does not fetch records from ABHA or hospital portals, and it is not a replacement for ABHA. See{' '}
-              <Link href="/guides/abha-vs-personal-health-record" className="font-medium text-coral hover:underline">
-                ABHA vs personal health record
-              </Link>
-              .
-            </li>
+            <li>It does not automatically retrieve records from hospital portals; you add the files you have.</li>
             <li>It is in beta and free to use right now. See <Link href="/pricing" className="font-medium text-coral hover:underline">pricing</Link>.</li>
           </ul>
 

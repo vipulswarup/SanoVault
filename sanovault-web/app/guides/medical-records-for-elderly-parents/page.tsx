@@ -9,7 +9,7 @@ import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, publicPageMetadata, type Br
 
 const TITLE = 'How to Keep Medical Records for Elderly Parents | SanoVault';
 const DESCRIPTION =
-  "A practical guide for adult children managing an ageing parent's medical papers in India: what to gather, medicine lists, siblings and consent.";
+  "A practical guide for adult children managing an ageing parent's medical records: what to gather, medicine lists, family communication and consent.";
 const PATH = '/guides/medical-records-for-elderly-parents';
 
 const CRUMBS: BreadcrumbItem[] = [
@@ -36,7 +36,7 @@ const FAQS: FaqItem[] = [
   },
   {
     question: 'Can I keep my parent’s records in SanoVault?',
-    answer: 'Yes. You can keep records for yourself, children and parents in one family folder and invite only the people who should see it. SanoVault does not give medical advice and does not fetch records from ABHA or hospital portals; you upload the files you have.',
+    answer: 'Yes. You can keep records for yourself, children and parents in one family folder and invite only the people who should see it. SanoVault does not give medical advice and does not fetch records from hospital portals; you upload the files you have.',
   },
 ];
 
@@ -133,7 +133,7 @@ export default function ElderlyParentsRecordsGuidePage() {
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Back up and protect the files</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            Keep the originals of discharge summaries and major imaging reports, plus a second digital copy on a device or drive you control. Lock the phone or computer that holds the files, and know who can open any cloud account you use. India&apos;s Digital Personal Data Protection Act (DPDP) applies to personal data in many contexts; the sensible default is to treat a parent&apos;s health files as confidential, and to share them only with their knowledge.
+            Keep the originals of discharge summaries and major imaging reports, plus a second digital copy on a device or drive you control. Lock the phone or computer that holds the files, and know who can open any cloud account you use. Privacy rules depend on where you live and which services you use; treat a parent&apos;s health files as confidential and share them only with their knowledge.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Where a family health record app helps</h2>
@@ -145,11 +145,7 @@ export default function ElderlyParentsRecordsGuidePage() {
             keeps each person&apos;s files separate, keeps their medicines beside them, and lets you invite only the people who should see that folder.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            SanoVault is one such folder for Indian families. You upload what you have, file it against your parent&apos;s profile, and can send a time-limited link for one document when a clinic asks for it. It does not fetch records from ABHA (see{' '}
-            <Link href="/guides/abha-vs-personal-health-record" className="font-medium text-coral hover:underline">
-              ABHA vs personal health record
-            </Link>
-            ) and it does not give medical advice. Read how{' '}
+            SanoVault is one such folder for families. You upload what you have, file it against your parent&apos;s profile, and can send a time-limited link for one document when a clinic asks for it. It does not fetch records from hospital portals or give medical advice. Read how{' '}
             <Link href="/privacy" className="font-medium text-coral hover:underline">records are handled</Link>
             {' '}before you upload.
           </p>

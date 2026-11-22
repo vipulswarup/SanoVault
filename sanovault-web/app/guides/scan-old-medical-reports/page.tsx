@@ -40,7 +40,7 @@ const FAQS: FaqItem[] = [
   },
   {
     question: 'Can SanoVault read scanned reports?',
-    answer: 'You can upload PDFs and photos, or scan with your phone camera, and file them against the right person. SanoVault does not give medical advice and does not fetch records from ABHA or hospital portals.',
+    answer: 'You can upload PDFs and photos, or scan with your phone camera, and file them against the right person. SanoVault does not give medical advice and does not fetch records from hospital portals.',
   },
 ];
 
@@ -140,23 +140,19 @@ export default function ScanOldReportsGuidePage() {
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Back up and protect the scans</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            Phones break and get replaced. Keep a second copy of important scans on a computer or drive you control. Medical documents are sensitive, so lock your phone, avoid sharing reports in large chat groups, and know who can open any cloud account you use. This guide is not legal advice; India&apos;s Digital Personal Data Protection Act (DPDP) applies to personal data in many contexts, and the sensible default is to treat health files as confidential.
+            Phones break and get replaced. Keep a second copy of important scans on a computer or drive you control. Medical documents are sensitive, so lock your phone, avoid sharing reports in large chat groups, and know who can open any cloud account you use. Privacy rules depend on where you live and which services you use. This guide is not legal advice; treat health files as confidential.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">Keep the scans organised, not just saved</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
             A folder of scans helps, but it gets hard to search once there are dozens. A{' '}
-            <Link href="/personal-health-record-app-india" className="font-medium text-coral hover:underline">
+            <Link href="/personal-health-record-app" className="font-medium text-coral hover:underline">
               personal health record app
             </Link>{' '}
             can hold the files against each person, keep a current medicine list beside them, and help you put together a short set before a visit.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            SanoVault is one such folder for Indian families. You upload PDFs and photos, or scan with your phone camera, and file them per person, including papers that never entered any hospital system. It does not fetch records from ABHA (see{' '}
-            <Link href="/guides/abha-vs-personal-health-record" className="font-medium text-coral hover:underline">
-              ABHA vs personal health record
-            </Link>
-            ) and it does not give medical advice. Read how{' '}
+            SanoVault is one such folder for families. You upload PDFs and photos, or scan with your phone camera, and file them per person, including papers that never entered any hospital system. It does not fetch records from hospital portals or give medical advice. Read how{' '}
             <Link href="/privacy" className="font-medium text-coral hover:underline">records are handled</Link>
             {' '}before you upload.
           </p>

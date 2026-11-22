@@ -10,7 +10,7 @@ export function guideDates(path: string) {
 }
 
 function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

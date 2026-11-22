@@ -2,6 +2,8 @@
 
 The SanoVault website **and** the HTTP API used by the mobile app. Next.js (App Router) on Vercel, Neon Postgres, Cloudflare R2.
 
+[SanoVault](https://sanovault.com) is a personal health record app that helps families keep reports, prescriptions, and other medical documents organized in one place.
+
 Where things live: see the [repository README](../README.md). Production hosting, scheduled jobs and WhatsApp setup: [DEPLOYMENT.md](./DEPLOYMENT.md). When something breaks: [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).
 
 ## Stack

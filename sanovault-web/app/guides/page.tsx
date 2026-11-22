@@ -8,9 +8,9 @@ import { GUIDES, PRODUCT_PAGES } from '@/lib/guides';
 import { breadcrumbJsonLd, faqJsonLd, publicPageMetadata, type BreadcrumbItem, type FaqItem } from '@/lib/seo';
 import { CANONICAL_SITE_URL } from '@/lib/site';
 
-const TITLE = 'Health Record Guides for Indian Families | SanoVault';
+const TITLE = 'Guides to Organising Health Records | SanoVault';
 const DESCRIPTION =
-  'Plain-language guides for Indian families on organising medical records: scanning old reports, ABHA vs a health record, elderly parents and online safety.';
+  'Plain-language guides to organising family medical records, scanning old reports, caring for ageing parents and storing health files safely.';
 const PATH = '/guides';
 
 const CRUMBS: BreadcrumbItem[] = [
@@ -24,8 +24,8 @@ const FAQS: FaqItem[] = [
     answer: 'No. They are general information about organising and storing your own medical papers. They are not medical or legal advice. Ask your doctor about your health.',
   },
   {
-    question: 'Does SanoVault connect to ABHA?',
-    answer: 'No. SanoVault does not connect to ABHA or ABDM and is not a replacement for ABHA. You upload the files you have, and can optionally save an ABHA number on a profile for reference.',
+    question: 'Does SanoVault automatically retrieve records?',
+    answer: 'No. You upload or scan the records you have. SanoVault does not currently retrieve records from hospital or lab systems.',
   },
   {
     question: 'Is SanoVault free?',
@@ -45,7 +45,7 @@ const collectionJsonLd = {
   name: 'Guides to keeping family health records',
   description: DESCRIPTION,
   url: `${CANONICAL_SITE_URL}${PATH}`,
-  inLanguage: 'en-IN',
+  inLanguage: 'en',
   isPartOf: { '@type': 'WebSite', name: 'SanoVault', url: CANONICAL_SITE_URL },
   mainEntity: {
     '@type': 'ItemList',
@@ -87,7 +87,7 @@ export default function GuidesHubPage() {
             Guides to keeping family health records
           </h1>
           <p className="mt-4 text-lg leading-7 text-blue-slate">
-            These are plain-language guides for Indian families who want to organise their own medical records. They explain what to keep, how to scan old papers and how to store files safely. They are not medical advice. SanoVault is a personal health record folder and is not a replacement for ABHA.
+            These are plain-language guides for families who want to organise their own medical records. They explain what to keep, how to scan old papers and how to store files safely. They are not medical advice. SanoVault is a personal health record folder for records you add yourself.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">All guides</h2>

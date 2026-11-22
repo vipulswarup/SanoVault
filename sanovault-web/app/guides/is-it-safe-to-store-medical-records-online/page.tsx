@@ -35,8 +35,8 @@ const FAQS: FaqItem[] = [
     answer: 'Check who operates it and how to contact them, where files are stored, who can see them, how sharing links work and expire, whether AI processing is used and whether you can turn it off, and how to delete your data and account.',
   },
   {
-    question: 'Does India have a law that protects health data?',
-    answer: 'India’s Digital Personal Data Protection Act, 2023 covers digital personal data, with rules notified in November 2025 and obligations being phased in. This is general information, not legal advice; check official sources for current dates and requirements.',
+    question: 'Which privacy rules apply to my health data?',
+    answer: 'Privacy rules depend on where you live and which services you use. Check current official guidance for your location; this guide is not legal advice.',
   },
   {
     question: 'How does SanoVault handle this?',
@@ -127,18 +127,18 @@ export default function SafeOnlineRecordsGuidePage() {
             </li>
           </ul>
 
-          <h2 className="mt-12 text-2xl font-bold tracking-tight">What Indian law says, in brief</h2>
+          <h2 className="mt-12 text-2xl font-bold tracking-tight">Check the rules where you live</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act) governs how organisations process digital personal data, including requirements around consent, purpose and giving people ways to correct or erase their data. Rules under the Act were notified in November 2025, and obligations are being phased in over about 18 months. The details and dates are best checked on official sources.
+            Privacy and health-data rules differ by country and can change. Look for the current official guidance in your location, and check what a service says about access, sharing, retention and deletion. This guide is general information, not legal advice.
           </p>
           <p className="mt-3 text-base leading-7 text-blue-slate">
-            For you, the practical points are simple: a service that handles your health data should be clear about what it collects and why, ask for your consent where needed, and give you a way to ask for correction or deletion. This is general information, not legal advice.
+            A service that handles health data should be clear about what it collects and why, ask for consent where required, and explain how to request correction or deletion.
           </p>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">How SanoVault handles this</h2>
           <p className="mt-3 text-base leading-7 text-blue-slate">
             SanoVault is a{' '}
-            <Link href="/personal-health-record-app-india" className="font-medium text-coral hover:underline">
+            <Link href="/personal-health-record-app" className="font-medium text-coral hover:underline">
               personal health record app
             </Link>
             {' '}and its privacy policy tries to describe actual practice, not marketing. In summary:
@@ -147,7 +147,7 @@ export default function SafeOnlineRecordsGuidePage() {
             <li>Files are kept in private storage and shown to people in your family folder.</li>
             <li>You can create a share link for a single document. Anyone holding the link can open it until it expires or you revoke it, and recipients can download copies.</li>
             <li>Optional AI processing, used to extract fields and summaries, can be switched off in settings.</li>
-            <li>It is <strong>not</strong> end-to-end encrypted, and it does not claim HIPAA, GDPR or DPDP certification. No system can promise absolute security.</li>
+            <li>It is <strong>not</strong> end-to-end encrypted. See the privacy policy for its data-handling commitments. No system can promise absolute security.</li>
             <li>You can delete patients, families or your account. The policy explains what can remain, such as copies already downloaded and backups until they expire.</li>
           </ul>
           <p className="mt-3 text-base leading-7 text-blue-slate">

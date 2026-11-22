@@ -96,9 +96,9 @@ const HOME_FAQS: FaqItem[] = [
       "You can send a time-limited link for a specific document, or take a one-page summary and a medicine list to the appointment. There is no public profile.",
   },
   {
-    question: "Is SanoVault connected to ABHA?",
+    question: "Does SanoVault automatically get records from providers?",
     answer:
-      "No. SanoVault does not currently fetch records from ABHA or ABDM. You can optionally save an ABHA number on a person's profile. Records in SanoVault are ones you add yourself. ABHA is India's health ID under the Ayushman Bharat Digital Mission; not every past report will be available there.",
+      "No. You add the records you have by uploading or scanning them. SanoVault does not currently retrieve records from hospital or lab systems.",
   },
   {
     question: "What kinds of medical documents can I store?",
@@ -113,12 +113,6 @@ const GUIDE_LINKS = [
     title: "How to organise medical records",
     description:
       "Which papers to keep, how to name files, and what to take to a doctor.",
-  },
-  {
-    href: "/guides/abha-vs-personal-health-record",
-    title: "ABHA vs personal health record",
-    description:
-      "What each one does, and whether you need both.",
   },
   {
     href: "/guides/scan-old-medical-reports",
@@ -139,8 +133,8 @@ const GUIDE_LINKS = [
       "Where the real risks are, and a checklist for judging any app.",
   },
   {
-    href: "/personal-health-record-app-india",
-    title: "Personal health record for Indian families",
+    href: "/personal-health-record-app",
+    title: "Personal health records for families",
     description:
       "What a PHR is and how it differs from a hospital record.",
   },
@@ -161,7 +155,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: CANONICAL_SITE_URL,
       description: SITE_DESCRIPTION,
-      inLanguage: "en-IN",
+      inLanguage: "en",
       publisher: { "@id": ORGANIZATION_ID },
     },
     {
@@ -178,7 +172,6 @@ const jsonLd = {
       offers: {
         "@type": "Offer",
         price: "0",
-        priceCurrency: "INR",
       },
     },
     {
@@ -224,7 +217,7 @@ export function LandingPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-24">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-slate">
-                Personal health record for Indian families
+                Personal health record for families
               </p>
               <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
                 {SITE_TAGLINE}
@@ -300,8 +293,8 @@ export function LandingPage() {
               Health records rarely live in one place
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-blue-slate">
-              A person&apos;s medical information in India is often spread
-              across hospitals, clinics, laboratories, PDFs, paper
+              A person&apos;s medical information is often spread across
+              hospitals, clinics, laboratories, PDFs, paper
               prescriptions, email, WhatsApp, and different portals. Older
               reports may never have been digitised. There is often no single
               longitudinal view of that history.
@@ -342,7 +335,7 @@ export function LandingPage() {
             <p className="mt-3 max-w-2xl text-base leading-7 text-blue-slate">
               SanoVault is a{" "}
               <Link
-                href="/personal-health-record-app-india"
+                href="/personal-health-record-app"
                 className="font-medium text-ink underline decoration-sage underline-offset-4 hover:text-slate"
               >
                 personal health record
@@ -352,8 +345,8 @@ export function LandingPage() {
               them against each person in your household.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-blue-slate">
-              It is not a hospital system, and it is not a replacement for ABHA.
-              It is a place to keep the complete history you actually have.
+              It is not a hospital system. It is a place to organise the records
+              you already have across providers.
             </p>
           </div>
         </section>

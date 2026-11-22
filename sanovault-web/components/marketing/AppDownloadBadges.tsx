@@ -1,4 +1,5 @@
-import { APP_STORE_URL } from '@/lib/site';
+const APP_STORE_URL = 'https://apps.apple.com/us/app/sanovault/id6812724169';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.sanovault.app&pli=1';
 
 function AppleIcon() {
   return (
@@ -33,16 +34,19 @@ export function AppDownloadBadges() {
         </span>
       </a>
 
-      <div
-        aria-label="SanoVault for Android is not yet available on Google Play"
-        className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-silver bg-white px-4 py-2 text-ink"
+      <a
+        href={GOOGLE_PLAY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Download SanoVault for Android on Google Play"
+        className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-silver bg-white px-4 py-2 text-ink transition-colors hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
       >
         <AndroidIcon />
         <span className="flex flex-col text-left leading-tight">
-          <span className="text-[11px]">Android app</span>
-          <span className="text-sm font-semibold">Not yet on Google Play</span>
+          <span className="text-[11px]">Get it on</span>
+          <span className="text-lg font-semibold">Google Play</span>
         </span>
-      </div>
+      </a>
     </div>
   );
 }
