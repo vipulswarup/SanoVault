@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import CookieConsent from '@/components/privacy/CookieConsent';
 import Providers from "./providers";
 import BetaAcknowledgementGate from '@/components/auth/BetaAcknowledgementGate';
 import {
@@ -69,6 +70,7 @@ export default function RootLayout({
         <Providers>
           <BetaAcknowledgementGate />
           {children}
+          <CookieConsent />
         </Providers>
       </body>
     </html>

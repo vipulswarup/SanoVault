@@ -16,10 +16,12 @@ const scriptSrc = [
 ].filter(Boolean).join(" ");
 
 const securityHeaders = [
+  ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
+      ...(process.env.NODE_ENV === "production" ? ["upgrade-insecure-requests"] : []),
       "base-uri 'self'",
       "object-src 'none'",
       "form-action 'self'",
@@ -35,7 +37,7 @@ const securityHeaders = [
   },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Referrer-Policy", value: "no-referrer" },
   {
     key: "Permissions-Policy",
     value: "camera=(self), geolocation=(), microphone=(), payment=(), usb=()",
@@ -93,6 +95,14 @@ const nextConfig: NextConfig = {
       './node_modules/pdfjs-dist/cmaps/**',
       './node_modules/pdfjs-dist/standard_fonts/**',
     ],
+  },
+  async redirects() {
+    return process.env.NODE_ENV === 'production' ? [{
+      source: '/:path*',
+      has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
+      destination: 'https://www.sanovault.com/:path*',
+      permanent: true,
+    }] : [];
   },
   async headers() {
     return [

@@ -884,7 +884,7 @@ function NewHealthRecordContent() {
                   onClick={() => {
                     resetExtractionState();
                   }}
-                  className="text-red-500 hover:text-red-700 text-sm"
+                  className="text-red-600 hover:text-red-700 text-sm"
                 >
                   Remove
                 </button>

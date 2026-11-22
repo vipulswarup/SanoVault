@@ -245,11 +245,9 @@ export function LandingPage() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/auth/signup" className="sv-btn sv-btn-primary">
-                  Create a folder
+                  Create your family folder
                 </Link>
-                <Link href="/auth/signin" className="sv-btn sv-btn-outline">
-                  Sign in
-                </Link>
+
               </div>
               <div className="mt-4">
                 <AppStoreBadge />

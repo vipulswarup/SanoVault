@@ -90,3 +90,39 @@ Add the domain under Vercel → Domains. `NEXT_PUBLIC_APP_URL` must equal the pu
 ## CI
 
 Vercel builds and deploys automatically. `.github/workflows/deploy.yml.example` is an optional lint/test pipeline you can enable if you want checks before merge (`npm run lint`, `npm run test:security`).
+
+## Website launch checks
+
+The public site includes `/privacy`, `/terms`, a branded 404, and consent controls.
+`npm run audit:website` checks literal internal links, image alt attributes and the
+client import graph. With a production server running on port 3001, run
+`npm run check:public-pages` to check every sitemap page, unique titles,
+descriptions, the custom 404 and local HTTP response times. These local timings
+exclude real device rendering, network throttling and production Core Web Vitals.
+`npm run generate:social-preview` regenerates the 1200 × 630 share image using
+the existing logo and website palette.
+
+The normal build applies migration `0025_auth_rate_limits.sql` before deploying
+code. It is required by web signup, password login, magic links, password-reset
+requests and mobile password login. Counters are atomic across instances, store
+keyed email/IP hashes, and fail closed if the database is unavailable. The
+existing daily deletion cron also removes counters older than 24 hours (so rows
+may remain until that daily cleanup runs). IP limits use Vercel's trusted client
+header only on Vercel. Email limits also apply on other hosts. Keep the existing
+Neon Auth provider abuse protections enabled; these app limits supplement them.
+
+Optional analytics uses [Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart).
+Enable Web Analytics for the existing `sanovault-web` project in the Vercel
+dashboard before the next deployment. No public API key is needed. The script
+loads only after opt-in; an exact public-page allowlist and `beforeSend` filtering
+strip queries/fragments and block private routes after navigation or withdrawal.
+Cookie settings in the public footer can reopen the choices. Essential-only,
+Do Not Track and Global Privacy Control keep optional analytics off. There are no
+custom events containing record or account information. `Referrer-Policy:
+no-referrer` also prevents private referring URLs being shared.
+
+Production responses add HSTS and upgrade insecure subrequests. An HTTP
+`x-forwarded-proto` header redirects to the canonical HTTPS domain with status
+308. A self-hosted reverse proxy must overwrite this header and terminate TLS;
+local development keeps working over HTTP. Credential-reading modules have
+`server-only` barriers to reject accidental frontend imports at build time.

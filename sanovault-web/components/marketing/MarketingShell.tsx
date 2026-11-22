@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from "@/components/privacy/CookieConsent";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
@@ -69,13 +70,18 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             </Link>
             <Link
               href="/auth/signup"
-              className="sv-btn sv-btn-primary !min-h-10 !px-4 !text-sm"
+              className="sv-btn sv-btn-primary !min-h-11 !px-3 !text-sm max-sm:max-w-36"
             >
-              Get started
+              Create your family folder
             </Link>
           </nav>
         </div>
       </header>
+      <nav aria-label="Mobile topics" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-silver px-4 py-2 text-sm text-slate lg:hidden">
+        <Link href="/family-health-records" className="inline-flex min-h-11 items-center">Family records</Link>
+        <Link href="/guides" className="inline-flex min-h-11 items-center">Guides</Link>
+        <Link href="/pricing" className="inline-flex min-h-11 items-center">Pricing</Link>
+      </nav>
       {children}
       <footer className="border-t border-silver/70 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-blue-slate sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -135,11 +141,13 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           <Link href="/privacy" className="hover:text-ink">
               Privacy
             </Link>
+            <Link href="/terms" className="hover:text-ink">Terms</Link>
+            <CookieSettingsButton />
             <Link href="/auth/signin" className="hover:text-ink">
               Sign in
             </Link>
             <Link href="/auth/signup" className="hover:text-ink">
-              Get started
+              Create your family folder
             </Link>
           </nav>
         </div>
@@ -175,14 +183,9 @@ export function MarketingCta({
             href="/auth/signup"
             className="sv-btn sv-btn-primary !bg-cream !text-ink hover:!bg-white"
           >
-            Get started
+            Create your family folder
           </Link>
-          <Link
-            href="/auth/signin"
-            className="sv-btn !border !border-silver/40 !bg-transparent !text-white hover:!bg-white/10"
-          >
-            Sign in
-          </Link>
+
         </div>
       </div>
     </section>
