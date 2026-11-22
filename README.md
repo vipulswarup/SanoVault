@@ -2,6 +2,8 @@
 
 SanoVault is a privacy-first personal health record for families. It keeps medical documents, family profiles, symptom notes, blood pressure and medicines in one place, reads documents with OCR and AI (only with consent), and prepares a short, doctor-ready packet.
 
+Learn more at [SanoVault](https://www.sanovault.com), a personal health record app that helps families in India organize lab reports, prescriptions, scans, medicines, and visit notes in one place.
+
 ## What is in this repository
 
 | Folder | What it is | Start here |
