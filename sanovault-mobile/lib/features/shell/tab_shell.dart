@@ -105,7 +105,7 @@ class _TabShellState extends State<TabShell> with WidgetsBindingObserver {
             label: 'Log',
           ),
           BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.capsule),
+            icon: const _MedicineTabIcon(),
             label: 'Medicines',
           ),
           BottomNavigationBarItem(
@@ -137,6 +137,69 @@ class _TabShellState extends State<TabShell> with WidgetsBindingObserver {
       },
     );
   }
+}
+
+class _MedicineTabIcon extends StatelessWidget {
+  const _MedicineTabIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = IconTheme.of(context).color ?? SvColors.slate;
+    return SizedBox(
+      width: 24,
+      height: 24,
+      child: CustomPaint(painter: _MedicineCapsulePainter(color)),
+    );
+  }
+}
+
+class _MedicineCapsulePainter extends CustomPainter {
+  const _MedicineCapsulePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(-0.72);
+    canvas.translate(-center.dx, -center.dy);
+
+    final capsule = RRect.fromRectAndRadius(
+      Rect.fromLTWH(2, 7, 20, 10),
+      const Radius.circular(5),
+    );
+    canvas.save();
+    canvas.clipRRect(capsule);
+    canvas.drawRRect(
+      capsule,
+      Paint()
+        ..color = SvColors.surface
+        ..style = PaintingStyle.fill,
+    );
+    canvas.drawRect(Rect.fromLTWH(12, 7, 10, 10), Paint()..color = color);
+    canvas.drawLine(
+      const Offset(12, 7),
+      const Offset(12, 17),
+      Paint()
+        ..color = color
+        ..strokeWidth = 1.5,
+    );
+    canvas.restore();
+    canvas.drawRRect(
+      capsule,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.7,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MedicineCapsulePainter oldDelegate) =>
+      color != oldDelegate.color;
 }
 
 class _ReviewBadge extends StatelessWidget {

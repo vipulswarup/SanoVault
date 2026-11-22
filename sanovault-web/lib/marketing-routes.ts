@@ -9,7 +9,7 @@ export type MarketingRoute = {
 };
 
 export const MARKETING_ROUTES: MarketingRoute[] = [
-  { path: '/', lastModified: '2026-09-19', changeFrequency: 'weekly', priority: 1 },
+  { path: '/', lastModified: '2026-11-22', changeFrequency: 'weekly', priority: 1 },
   { path: '/personal-health-record-app-india', lastModified: '2026-09-19', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/family-health-records', lastModified: '2026-09-19', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/guides', lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.8 },
@@ -21,5 +21,10 @@ export const MARKETING_ROUTES: MarketingRoute[] = [
   { path: '/best-personal-health-record-apps-india', lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', lastModified: '2026-11-11', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/pricing', lastModified: '2026-09-14', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/privacy', lastModified: '2026-09-14', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/terms', lastModified: '2026-11-22', changeFrequency: 'yearly', priority: 0.4 },
+  { path: '/privacy', lastModified: '2026-11-22', changeFrequency: 'monthly', priority: 0.5 },
 ];
+
+export function isMarketingPath(pathname: string): boolean {
+  return MARKETING_ROUTES.some(({ path }) => path === pathname);
+}

@@ -28,16 +28,11 @@ class PersonPicker extends StatelessWidget {
 
   Future<void> _choose(BuildContext context) async {
     if (!enabled || loading || people.isEmpty) return;
-    final controller = TextEditingController();
     final picked = await showCupertinoModalPopup<String>(
       context: context,
-      builder: (context) => _PersonPickerSheet(
-        people: people,
-        selectedId: selectedId,
-        searchController: controller,
-      ),
+      builder: (context) =>
+          _PersonPickerSheet(people: people, selectedId: selectedId),
     );
-    controller.dispose();
     if (picked != null && picked != selectedId) onSelected(picked);
   }
 
@@ -133,34 +128,14 @@ class PersonPicker extends StatelessWidget {
   }
 }
 
-class _PersonPickerSheet extends StatefulWidget {
-  const _PersonPickerSheet({
-    required this.people,
-    required this.selectedId,
-    required this.searchController,
-  });
+class _PersonPickerSheet extends StatelessWidget {
+  const _PersonPickerSheet({required this.people, required this.selectedId});
 
   final List<Person> people;
   final String? selectedId;
-  final TextEditingController searchController;
-
-  @override
-  State<_PersonPickerSheet> createState() => _PersonPickerSheetState();
-}
-
-class _PersonPickerSheetState extends State<_PersonPickerSheet> {
-  String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    final query = _query.trim().toLowerCase();
-    final people = query.isEmpty
-        ? widget.people
-        : widget.people
-              .where(
-                (person) => person.displayName.toLowerCase().contains(query),
-              )
-              .toList();
     final height = MediaQuery.sizeOf(context).height * 0.7;
     return CupertinoPopupSurface(
       isSurfacePainted: true,
@@ -191,48 +166,32 @@ class _PersonPickerSheetState extends State<_PersonPickerSheet> {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: CupertinoSearchTextField(
-                  controller: widget.searchController,
-                  autofocus: widget.people.length > 4,
-                  onChanged: (value) => setState(() => _query = value),
-                  placeholder: 'Search people',
-                ),
-              ),
               Expanded(
-                child: people.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'No matching people.',
-                          style: TextStyle(color: SvColors.slate),
-                        ),
-                      )
-                    : ListView.builder(
-                        itemCount: people.length,
-                        itemBuilder: (context, index) {
-                          final person = people[index];
-                          final selected = person.id == widget.selectedId;
-                          final details = [person.gender, person.bloodGroup]
-                              .where((item) => item != null && item.isNotEmpty)
-                              .join(' · ');
-                          return CupertinoListTile(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 4,
-                            ),
-                            title: Text(person.displayName),
-                            subtitle: details.isEmpty ? null : Text(details),
-                            trailing: selected
-                                ? const Icon(
-                                    CupertinoIcons.check_mark,
-                                    color: SvColors.primaryButton,
-                                  )
-                                : null,
-                            onTap: () => Navigator.pop(context, person.id),
-                          );
-                        },
+                child: ListView.builder(
+                  itemCount: people.length,
+                  itemBuilder: (context, index) {
+                    final person = people[index];
+                    final selected = person.id == selectedId;
+                    final details = [person.gender, person.bloodGroup]
+                        .where((item) => item != null && item.isNotEmpty)
+                        .join(' · ');
+                    return CupertinoListTile(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 4,
                       ),
+                      title: Text(person.displayName),
+                      subtitle: details.isEmpty ? null : Text(details),
+                      trailing: selected
+                          ? const Icon(
+                              CupertinoIcons.check_mark,
+                              color: SvColors.primaryButton,
+                            )
+                          : null,
+                      onTap: () => Navigator.pop(context, person.id),
+                    );
+                  },
+                ),
               ),
             ],
           ),
