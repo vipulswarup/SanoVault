@@ -126,3 +126,12 @@ Production responses add HSTS and upgrade insecure subrequests. An HTTP
 308. A self-hosted reverse proxy must overwrite this header and terminate TLS;
 local development keeps working over HTTP. Credential-reading modules have
 `server-only` barriers to reject accidental frontend imports at build time.
+
+## Distribb blog publishing
+
+1. Generate a dedicated access token with `openssl rand -hex 32` and save it as the Production secret `DISTRIBB_WEBHOOK_TOKEN` in Vercel. Deploy after setting it. The normal build applies migration `0026_blog_posts.sql`.
+2. In Distribb, select **API Webhook** and enter `https://www.sanovault.com/api/webhooks/distribb` as the endpoint. Enter the same value in **Access Token**.
+3. Choose **Send Test Payload**, then **Save Integration**. The connection test stays private.
+4. In Distribb, set automatic publishing and the desired publishing time. Articles sent with status `Published` appear at `/blog`. `Draft` deliveries stay private. To edit a published article, use **Send changes to Webhook** in Distribb.
+
+The endpoint accepts Distribb's JSON `publish_articles` and `update_articles` events and returns the public article URL for live posts. Retries keep the existing post, and edits keep its permalink. See the [Distribb webhook reference](https://distribb.io/api-docs).

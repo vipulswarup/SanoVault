@@ -133,6 +133,18 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        source: "/blog/:path*",
+        headers: securityHeaders
+          .filter(({ key }) => key === "Content-Security-Policy")
+          .map(({ key, value }) => ({
+            key,
+            value: value.replace(
+              "img-src 'self' data: blob: https://*.r2.cloudflarestorage.com",
+              "img-src 'self' data: blob: https:",
+            ),
+          })),
+      },
       ...privatePageSources.map((source) => ({
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

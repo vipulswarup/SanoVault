@@ -12,6 +12,7 @@ export const MARKETING_ROUTES: MarketingRoute[] = [
   { path: '/', lastModified: '2026-11-22', changeFrequency: 'weekly', priority: 1 },
   { path: '/personal-health-record-app', lastModified: '2026-11-22', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/family-health-records', lastModified: '2026-09-19', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/blog', lastModified: '2026-11-27', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/guides', lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-organize-medical-records', lastModified: '2026-09-19', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/guides/scan-old-medical-reports', lastModified: '2026-11-11', changeFrequency: 'monthly', priority: 0.8 },
@@ -24,5 +25,5 @@ export const MARKETING_ROUTES: MarketingRoute[] = [
 ];
 
 export function isMarketingPath(pathname: string): boolean {
-  return MARKETING_ROUTES.some(({ path }) => path === pathname);
+  return pathname.startsWith('/blog/') || MARKETING_ROUTES.some(({ path }) => path === pathname);
 }

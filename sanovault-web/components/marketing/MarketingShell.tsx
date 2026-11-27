@@ -44,6 +44,12 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               >
                 Guides
               </Link>
+              <Link
+                href="/blog"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate hover:bg-white hover:text-ink"
+              >
+                Blog
+              </Link>
             </nav>
           </div>
           <nav
@@ -74,6 +80,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
       <nav aria-label="Mobile topics" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-silver px-4 py-2 text-sm text-slate lg:hidden">
         <Link href="/family-health-records" className="inline-flex min-h-11 items-center">Family records</Link>
         <Link href="/guides" className="inline-flex min-h-11 items-center">Guides</Link>
+        <Link href="/blog" className="inline-flex min-h-11 items-center">Blog</Link>
         <Link href="/pricing" className="inline-flex min-h-11 items-center">Pricing</Link>
       </nav>
       {children}
@@ -95,6 +102,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             <Link href="/guides" className="hover:text-ink">
               All guides
             </Link>
+            <Link href="/blog" className="hover:text-ink">Blog</Link>
             <Link
               href="/guides/how-to-organize-medical-records"
               className="hover:text-ink"
