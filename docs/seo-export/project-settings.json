@@ -1,0 +1,47 @@
+{
+  "distribb_project_id": 2613,
+  "website": "https://sanovault.com",
+  "sitemap": "https://www.sanovault.com/sitemap.xml",
+  "webhook_target": "https://www.sanovault.com/api/webhooks/distribb",
+  "search_console_property": "sc-domain:sanovault.com",
+  "business_name": "SanoVault",
+  "business_description": "SanoVault is a self-serve family personal health record app for organising documents from different healthcare providers. Users can manage household records, track medicines and health measurements, and share records or summaries with others.",
+  "target_audience": [
+    "Individuals managing their personal medical records",
+    "Parents organising health and vaccination records for children",
+    "Family caregivers managing records for ageing parents",
+    "People managing chronic conditions across multiple providers",
+    "Families seeking a shared health-record folder"
+  ],
+  "competitors": [
+    "keepmd.org",
+    "medibridge.tech",
+    "swasthyaai.in",
+    "my.driefcase.com",
+    "bigohealth.com/oncovault",
+    "ayuapp.com",
+    "abdm.gov.in/arogya-setu",
+    "eka.care",
+    "health-e.in",
+    "medifamily.in"
+  ],
+  "writing": {
+    "language": "English (India)",
+    "keyword_region": "India",
+    "tone": "Informative",
+    "writing_profile": "Experienced practitioner",
+    "product_positioning": "Neutral operational",
+    "cta_intensity": "Soft",
+    "internal_links_per_article": 3,
+    "first_person_writing": true,
+    "table_of_contents": true,
+    "avoid_formulaic_section_endings": true,
+    "require_operational_examples": true,
+    "strict_banned_phrase_guard": true,
+    "image_style": "Realism",
+    "brand_color": "#FF6B00",
+    "articles_per_day": 1,
+    "publish_time": "09:00",
+    "timezone": "Asia/Calcutta"
+  }
+}
