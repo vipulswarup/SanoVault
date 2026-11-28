@@ -44,6 +44,7 @@ async function main() {
         meta_description: meta.meta_description,
         image_url: meta.image_url,
         alt_text: meta.alt_text,
+        author: meta.author,
         status: meta.status ?? 'Published',
         published_at: now,
         updated_at: now,
